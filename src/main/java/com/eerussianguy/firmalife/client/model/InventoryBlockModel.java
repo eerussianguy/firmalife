@@ -38,6 +38,7 @@ import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
 import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
 import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
+import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite;
 import org.jetbrains.annotations.Nullable;
 
 import net.dries007.tfc.common.blockentities.InventoryBlockEntity;
@@ -109,12 +110,21 @@ public class InventoryBlockModel implements IUnbakedGeometry<InventoryBlockModel
                 int count = 0;
 
                 @Override
+                public void putBulkData(PoseStack.Pose pose, BakedQuad quad, float[] brightness, float red, float green, float blue, float alpha, int[] light, int overlay, boolean readExistingColor)
+                {
+                    super.putBulkData(pose, quad, brightness, red, green, blue, alpha, light, overlay, readExistingColor);
+                    // The first vertex flushes the previous quad, so assign this quad's sprite afterwards.
+                    setSprite(quad.getSprite());
+                }
+
+                @Override
                 public VertexConsumer addVertex(float x, float y, float z)
                 {
                     if (count == 4)
                     {
                         count = 0;
                         quads.add(bakeQuad());
+                        setSprite(UnitTextureAtlasSprite.INSTANCE);
                     }
                     count++;
                     return super.addVertex(x, y, z);
