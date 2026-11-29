@@ -240,6 +240,9 @@ public class FLClientEvents
         register(event, FLHelpers.identifier("block/jar/honey"));
         register(event, FLHelpers.identifier("block/beehive_frame"));
         register(event, FLHelpers.identifier("block/filled_beehive_frame"));
+        register(event, FLHelpers.identifier("block/scraped_beehive_frame"));
+        register(event, FLHelpers.identifier("block/insulating_beehive_frame"));
+        register(event, FLHelpers.identifier("block/sugared_beehive_frame"));
 
         BuiltInRegistries.ITEM.forEach(item -> {
             if (item instanceof WineBottleItem wine)
